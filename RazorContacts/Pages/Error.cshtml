@@ -1,0 +1,22 @@
+@page
+@{ ViewData["Title"] = "Помилка"; }
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · RazorContacts</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header class="shell masthead">
+  <a class="brand" asp-page="/Contacts">Razor<span>Contacts</span></a>
+  <nav aria-label="Головна навігація"><a asp-page="/Contacts">Контакти</a><a asp-page="/Contact">Додати</a></nav>
+</header>
+<main class="shell">
+<section class="panel"><h1>Не вдалося виконати дію</h1><p>Повторіть спробу пізніше.</p><a asp-page="/Contacts">До контактів</a></section>
+</main>
+<footer class="shell footnote">ASP.NET Core Razor Pages · IT STEP</footer>
+</body>
+</html>

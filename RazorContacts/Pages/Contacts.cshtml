@@ -1,0 +1,34 @@
+@page
+@model ContactsModel
+@{ ViewData["Title"] = "Контакти"; }
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · RazorContacts</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header class="shell masthead">
+  <a class="brand" asp-page="/Contacts">Razor<span>Contacts</span></a>
+  <nav aria-label="Головна навігація"><a asp-page="/Contacts">Контакти</a><a asp-page="/Contact">Додати</a></nav>
+</header>
+<main class="shell">
+<section class="hero"><p class="eyebrow">АДРЕСНА КНИГА / RAZOR PAGES</p><h1>Контакти</h1><p>Зберігайте важливі адреси в одному місці.</p></section>
+@if (Model.Notice is not null) { <p class="alert alert-success" role="status">@Model.Notice</p> }
+<div class="toolbar"><p>Записів: <strong>@Model.Rows.Count</strong></p><a class="btn btn-primary" asp-page="/Contact">Додати контакт</a></div>
+<section class="panel" aria-label="Список контактів">
+@if (Model.Rows.Count == 0) { <p class="muted">Немає контактів. Додайте перший запис.</p> }
+<ul class="entries">
+@foreach (var row in Model.Rows)
+{
+    <li><strong>@row.Name</strong><span>@row.Email</span></li>
+}
+</ul>
+</section>
+</main>
+<footer class="shell footnote">ASP.NET Core Razor Pages · IT STEP</footer>
+</body>
+</html>
