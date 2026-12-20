@@ -1,0 +1,12 @@
+@model Customer
+@{ ViewData["Title"] = "Деталі клієнта"; }
+<section class="panel edit">
+    <p class="kicker">КАРТКА КЛІЄНТА №@Model.Id</p>
+    <h1>@Model.FirstName @Model.LastName</h1>
+    <dl class="mb-4">
+        <dt>Електронна пошта</dt><dd>@Model.Email</dd>
+    </dl>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Редагувати</a>
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">Видалити</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">До списку</a>
+</section>

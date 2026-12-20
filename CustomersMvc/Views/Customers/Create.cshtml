@@ -1,0 +1,11 @@
+@model CustomerInput
+@{ ViewData["Title"] = "Новий клієнт"; }
+<section class="panel edit">
+    <p class="kicker">НОВИЙ ЗАПИС</p>
+    <h1>Додати клієнта</h1>
+    <form asp-action="Create" method="post" novalidate>
+        <partial name="_Fields" model="Model" />
+        <button class="btn btn-primary" type="submit">Зберегти</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Скасувати</a>
+    </form>
+</section>

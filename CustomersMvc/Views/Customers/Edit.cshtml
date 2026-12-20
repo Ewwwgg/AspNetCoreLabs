@@ -1,0 +1,11 @@
+@model CustomerInput
+@{ ViewData["Title"] = "Редагування"; }
+<section class="panel edit">
+    <p class="kicker">КАРТКА КЛІЄНТА</p>
+    <h1>Редагувати клієнта</h1>
+    <form asp-action="Edit" asp-route-id="@ViewBag.CustomerId" method="post" novalidate>
+        <partial name="_Fields" model="Model" />
+        <button class="btn btn-primary" type="submit">Зберегти зміни</button>
+        <a asp-action="Details" asp-route-id="@ViewBag.CustomerId" class="btn btn-outline-secondary">Скасувати</a>
+    </form>
+</section>

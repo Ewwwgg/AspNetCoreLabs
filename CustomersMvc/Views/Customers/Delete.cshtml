@@ -1,0 +1,12 @@
+@model Customer
+@{ ViewData["Title"] = "Підтвердження видалення"; }
+<section class="panel edit">
+    <p class="kicker">ПІДТВЕРДЖЕННЯ ДІЇ</p>
+    <h1>Видалити клієнта?</h1>
+    <p>Запис <strong>@Model.FirstName @Model.LastName</strong> буде видалено назавжди.</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <button class="btn btn-danger" type="submit">Так, видалити</button>
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Скасувати</a>
+    </form>
+</section>

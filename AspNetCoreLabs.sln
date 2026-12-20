@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyEmptyApp", "MyEmptyApp\My
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryManagement", "LibraryManagement\LibraryManagement.csproj", "{55EB8C93-A6CE-40CE-8533-19FE5FE5F31B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CustomersMvc", "CustomersMvc\CustomersMvc.csproj", "{0636018F-7122-47FB-829C-7BD2CE279394}"
+EndProject
 Global
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -44,5 +46,17 @@ Global
 		{55EB8C93-A6CE-40CE-8533-19FE5FE5F31B}.Release|x64.Build.0 = Release|Any CPU
 		{55EB8C93-A6CE-40CE-8533-19FE5FE5F31B}.Release|x86.ActiveCfg = Release|Any CPU
 		{55EB8C93-A6CE-40CE-8533-19FE5FE5F31B}.Release|x86.Build.0 = Release|Any CPU
+		{0636018F-7122-47FB-829C-7BD2CE279394}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0636018F-7122-47FB-829C-7BD2CE279394}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0636018F-7122-47FB-829C-7BD2CE279394}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{0636018F-7122-47FB-829C-7BD2CE279394}.Debug|x64.Build.0 = Debug|Any CPU
+		{0636018F-7122-47FB-829C-7BD2CE279394}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{0636018F-7122-47FB-829C-7BD2CE279394}.Debug|x86.Build.0 = Debug|Any CPU
+		{0636018F-7122-47FB-829C-7BD2CE279394}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0636018F-7122-47FB-829C-7BD2CE279394}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0636018F-7122-47FB-829C-7BD2CE279394}.Release|x64.ActiveCfg = Release|Any CPU
+		{0636018F-7122-47FB-829C-7BD2CE279394}.Release|x64.Build.0 = Release|Any CPU
+		{0636018F-7122-47FB-829C-7BD2CE279394}.Release|x86.ActiveCfg = Release|Any CPU
+		{0636018F-7122-47FB-829C-7BD2CE279394}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

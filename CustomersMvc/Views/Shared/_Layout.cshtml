@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>@ViewData["Title"] · Реєстр клієнтів</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="top"><div class="container d-flex justify-content-between align-items-center">
+        <a class="brand" asp-controller="Customers" asp-action="Index"><span>РК</span> Реєстр клієнтів</a>
+        <span class="tag d-none d-md-inline">ASP.NET CORE MVC · ЛАБОРАТОРНА 03</span>
+    </div></header>
+    <main class="container content">
+        @if (TempData["Notice"] is string notice)
+        {
+            <div class="alert alert-success" role="status">@notice</div>
+        }
+        @RenderBody()
+    </main>
+    <footer class="container foot">IT STEP · Навчальна лабораторна з ASP.NET Core MVC</footer>
+</body>
+</html>
