@@ -1,0 +1,10 @@
+:root { --bs-primary-rgb: 32,94,83; }
+body { background:#f2f6f4; color:#162c27; }
+.lab-banner { background:#153c36; color:#f0fff8; padding:36px 0; }
+.lab-caption { color:#a9dfc4; font-size:.78rem; letter-spacing:.16em; font-weight:700; margin-bottom:.5rem; }
+.lab-banner h1 { font-weight:750; margin-bottom:.3rem; }
+.panel { border:1px solid #dbe8e1; border-radius:14px; background:white; padding:20px; box-shadow:0 3px 12px #173d3510; }
+.panel h2 { font-size:1.3rem; margin-bottom:1rem; }
+table code { color:#205e53; }
+.btn-primary { --bs-btn-bg:#205e53; --bs-btn-border-color:#205e53; --bs-btn-hover-bg:#174c43; --bs-btn-hover-border-color:#174c43; }
+.btn-outline-primary { --bs-btn-color:#205e53; --bs-btn-border-color:#205e53; --bs-btn-hover-bg:#205e53; --bs-btn-hover-border-color:#205e53; }
