@@ -1,0 +1,1 @@
+.contacts-search{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.contacts-search a{grid-column:1 / -1}.contacts-toolbar{border-bottom:1px solid var(--line);padding:.4rem 0 1rem}.contact-form{max-width:34rem}

@@ -1,28 +1,8 @@
 @page
 @model ContactModel
 @{ ViewData["Title"] = "Новий контакт"; }
-<!DOCTYPE html>
-<html lang="uk">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@ViewData["Title"] · RazorContacts</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap.min.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-</head>
-<body>
-<header class="shell masthead">
-  <a class="brand" asp-page="/Contacts">Razor<span>Contacts</span></a>
-  <nav aria-label="Головна навігація"><a asp-page="/Contacts">Контакти</a>@if (User.Identity?.IsAuthenticated == true)
-  {
-      <a asp-page="/Contact">Додати</a>
-      <form method="post" asp-page="/Logout"><button type="submit" class="btn btn-sm btn-outline-secondary">Вийти</button></form>
-  }
-  else { <a asp-page="/Login">Увійти</a> }</nav>
-</header>
-<main class="shell">
 <section class="hero"><p class="eyebrow">АДРЕСНА КНИГА / ФОРМА</p><h1>Новий контакт</h1><p>Збережіть ім’я та адресу електронної пошти.</p></section>
-<section class="panel">
+<section class="panel contact-form">
 <form method="post">
   <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
   <div class="mb-3"><label asp-for="Input.Name" class="form-label"></label><input asp-for="Input.Name" class="form-control" /><span asp-validation-for="Input.Name" class="text-danger"></span></div>
@@ -31,7 +11,4 @@
   <a asp-page="/Contacts" class="btn btn-outline-secondary">Скасувати</a>
 </form>
 </section>
-</main>
-<footer class="shell footnote">ASP.NET Core Razor Pages · IT STEP</footer>
-</body>
-</html>
+@section Styles { <link rel="stylesheet" href="~/css/contacts.css" asp-append-version="true" /> }

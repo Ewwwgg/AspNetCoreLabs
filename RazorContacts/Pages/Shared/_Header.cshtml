@@ -1,0 +1,16 @@
+@{
+    var page = ViewContext.RouteData.Values["page"]?.ToString();
+    string? Current(params string[] names) => names.Contains(page) ? "page" : null;
+}
+<header class="shell masthead">
+    <a class="brand" asp-page="/Contacts">Razor<span>Contacts</span></a>
+    <nav aria-label="Головна навігація">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-page="/Contacts" aria-current="@Current("/Contacts", "/Edit", "/Delete")">Контакти</a>
+            <a asp-page="/Contact" aria-current="@Current("/Contact")">Додати</a>
+            <form method="post" asp-page="/Logout"><button type="submit" class="btn btn-sm btn-outline-secondary">Вийти</button></form>
+        }
+        else { <a asp-page="/Login" aria-current="@Current("/Login")">Увійти</a> }
+    </nav>
+</header>
