@@ -13,18 +13,32 @@
 <body>
 <header class="shell masthead">
   <a class="brand" asp-page="/Contacts">Razor<span>Contacts</span></a>
-  <nav aria-label="Головна навігація"><a asp-page="/Contacts">Контакти</a><a asp-page="/Contact">Додати</a></nav>
+  <nav aria-label="Головна навігація"><a asp-page="/Contacts">Контакти</a>@if (User.Identity?.IsAuthenticated == true)
+  {
+      <a asp-page="/Contact">Додати</a>
+      <form method="post" asp-page="/Logout"><button type="submit" class="btn btn-sm btn-outline-secondary">Вийти</button></form>
+  }
+  else { <a asp-page="/Login">Увійти</a> }</nav>
 </header>
 <main class="shell">
 <section class="hero"><p class="eyebrow">АДРЕСНА КНИГА / RAZOR PAGES</p><h1>Контакти</h1><p>Зберігайте важливі адреси в одному місці.</p></section>
 @if (Model.Notice is not null) { <p class="alert alert-success" role="status">@Model.Notice</p> }
+<form method="get" class="toolbar contacts-search" role="search">
+  <label asp-for="Search" class="visually-hidden">Пошук за ім’ям або поштою</label>
+  <input asp-for="Search" class="form-control" type="search" placeholder="Ім’я або електронна пошта" />
+  <button type="submit" class="btn btn-outline-secondary">Знайти</button>
+  @if (!string.IsNullOrWhiteSpace(Model.Search)) { <a asp-page="/Contacts">Скинути</a> }
+</form>
 <div class="toolbar"><p>Записів: <strong>@Model.Rows.Count</strong></p><a class="btn btn-primary" asp-page="/Contact">Додати контакт</a></div>
 <section class="panel" aria-label="Список контактів">
-@if (Model.Rows.Count == 0) { <p class="muted">Немає контактів. Додайте перший запис.</p> }
+@if (Model.Rows.Count == 0) { <p class="muted">@(string.IsNullOrWhiteSpace(Model.Search) ? "Немає контактів. Додайте перший запис." : "Збігів не знайдено.")</p> }
 <ul class="entries">
 @foreach (var row in Model.Rows)
 {
-    <li><strong>@row.Name</strong><span>@row.Email</span></li>
+    <li><strong>@row.Name</strong><span>@row.Email</span>
+      <div class="actions"><a class="btn btn-sm btn-outline-secondary" asp-page="/Edit" asp-route-id="@row.Id">Редагувати</a>
+      <a class="btn btn-sm btn-outline-danger" asp-page="/Delete" asp-route-id="@row.Id">Видалити</a></div>
+    </li>
 }
 </ul>
 </section>

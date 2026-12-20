@@ -12,7 +12,12 @@
 <body>
 <header class="shell masthead">
   <a class="brand" asp-page="/Contacts">Razor<span>Contacts</span></a>
-  <nav aria-label="Головна навігація"><a asp-page="/Contacts">Контакти</a><a asp-page="/Contact">Додати</a></nav>
+  <nav aria-label="Головна навігація"><a asp-page="/Contacts">Контакти</a>@if (User.Identity?.IsAuthenticated == true)
+  {
+      <a asp-page="/Contact">Додати</a>
+      <form method="post" asp-page="/Logout"><button type="submit" class="btn btn-sm btn-outline-secondary">Вийти</button></form>
+  }
+  else { <a asp-page="/Login">Увійти</a> }</nav>
 </header>
 <main class="shell">
 <section class="panel"><h1>Не вдалося виконати дію</h1><p>Повторіть спробу пізніше.</p><a asp-page="/Contacts">До контактів</a></section>
