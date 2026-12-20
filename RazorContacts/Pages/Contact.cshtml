@@ -4,9 +4,8 @@
 <section class="hero"><p class="eyebrow">АДРЕСНА КНИГА / ФОРМА</p><h1>Новий контакт</h1><p>Збережіть ім’я та адресу електронної пошти.</p></section>
 <section class="panel contact-form">
 <form method="post">
-  <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-  <div class="mb-3"><label asp-for="Input.Name" class="form-label"></label><input asp-for="Input.Name" class="form-control" /><span asp-validation-for="Input.Name" class="text-danger"></span></div>
-  <div class="mb-4"><label asp-for="Input.Email" class="form-label"></label><input asp-for="Input.Email" class="form-control" /><span asp-validation-for="Input.Email" class="text-danger"></span></div>
+  @* The shared editor uses the same binding prefix on both pages. *@
+  <partial name="_ContactFields" for="Input" />
   <button class="btn btn-primary" type="submit">Зберегти контакт</button>
   <a asp-page="/Contacts" class="btn btn-outline-secondary">Скасувати</a>
 </form>
