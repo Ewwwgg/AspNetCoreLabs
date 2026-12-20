@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор | MyEmptyApp</title>
+  <link rel="stylesheet" href="/site.css">
+  <script defer src="/calculator.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/">MyEmptyApp</a>
+    <nav aria-label="Головна навігація"><a href="/about">Про застосунок</a><a href="/contact">Контакти</a><a href="/calculator" aria-current="page">Калькулятор</a></nav>
+  </header>
+  <main class="sheet">
+    <p class="eyebrow">IT STEP • ASP LESSON 01</p>
+    <h1>Вебкалькулятор</h1>
+    <p class="intro">Чотири дії з цілими та дробовими числами.</p>
+    <form id="calculator" novalidate>
+      <div class="field-row">
+        <label>Перше число<input id="left" type="text" inputmode="decimal" placeholder="Наприклад, 12,5" autocomplete="off"></label>
+        <label>Друге число<input id="right" type="text" inputmode="decimal" placeholder="Наприклад, 2" autocomplete="off"></label>
+      </div>
+      <fieldset>
+        <legend>Оберіть операцію</legend>
+        <div class="operations">
+          <button type="submit" value="add" title="Додати" aria-label="Додати">+</button>
+          <button type="submit" value="subtract" title="Відняти" aria-label="Відняти">−</button>
+          <button type="submit" value="multiply" title="Помножити" aria-label="Помножити">×</button>
+          <button type="submit" value="divide" title="Поділити" aria-label="Поділити">÷</button>
+        </div>
+      </fieldset>
+      <div id="result" class="result" role="status" aria-live="polite">
+        <span>Результат</span>
+        <output id="value" for="left right">—</output>
+        <p id="details">Введіть два числа та оберіть дію.</p>
+      </div>
+    </form>
+    <p class="hint">Дробову частину можна відділяти комою або крапкою.</p>
+  </main>
+</body>
+</html>

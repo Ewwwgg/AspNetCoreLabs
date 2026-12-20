@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+.vs/
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+*.user
+*.suo
+TestResults/
+node_modules/
+
+**/App_Data/
+**/__pycache__/
